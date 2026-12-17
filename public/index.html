@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study Board</title>
+    <meta name="description" content="Search the web." />
+    <link
+      rel="icon"
+      id="favicon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f7cff'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <!-- Vendor scripts: BareMux worker bridge, UV bundle, then our UV config. -->
+    <script src="/baremux/index.js"></script>
+    <script src="/uv/uv.bundle.js"></script>
+    <script src="/uv/uv.config.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <span class="brand" id="brand">Study Board</span>
+        <button type="button" id="cloak-toggle" class="ghost-btn">
+          シークレット表示
+        </button>
+      </header>
+
+      <section class="hero">
+        <h1 id="hero-title">何を調べる？</h1>
+
+        <form id="uv-form" autocomplete="off">
+          <!-- Change the %s template to switch the default search engine. -->
+          <input
+            id="uv-search-engine"
+            type="hidden"
+            value="https://www.bing.com/search?q=%s"
+          />
+          <div class="search-row">
+            <input
+              id="uv-address"
+              type="text"
+              placeholder="検索キーワード または URL を入力"
+              spellcheck="false"
+              autocapitalize="off"
+            />
+            <button type="submit" id="uv-go">検索</button>
+          </div>
+        </form>
+
+        <p id="uv-status" class="status" role="status"></p>
+        <p id="uv-error" class="error"></p>
+        <pre id="uv-error-code" class="error-code"></pre>
+
+        <div class="quick-links">
+          <button type="button" class="chip" data-url="https://www.youtube.com">
+            YouTube
+          </button>
+          <button type="button" class="chip" data-url="https://ja.wikipedia.org">
+            Wikipedia
+          </button>
+          <button type="button" class="chip" data-url="https://x.com">X</button>
+          <button type="button" class="chip" data-url="https://www.reddit.com">
+            Reddit
+          </button>
+        </div>
+      </section>
+
+      <section class="frame-wrap" id="frame-wrap" hidden>
+        <div class="frame-bar">
+          <button type="button" class="ghost-btn" id="open-tab">
+            新しいタブで開く
+          </button>
+          <button type="button" class="ghost-btn" id="close-frame">
+            閉じる
+          </button>
+        </div>
+        <iframe
+          id="uv-frame"
+          title="proxy view"
+          referrerpolicy="no-referrer"
+          allow="fullscreen; autoplay; clipboard-read; clipboard-write; encrypted-media"
+        ></iframe>
+      </section>
+    </main>
+
+    <script src="/js/register-sw.js"></script>
+    <script src="/js/search.js"></script>
+    <script src="/js/cloak.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
